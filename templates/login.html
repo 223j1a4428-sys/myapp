@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<article>
+  <h3>Login</h3>
+  <form method="post" action="/login">
+    <label>Username <input type="text" name="username" required></label>
+    <label>Password <input type="password" name="password" required></label>
+    <button type="submit">Login</button>
+  </form>
+  <p class="muted">Default admin: admin / admin123</p>
+</article>
+{% endblock %}

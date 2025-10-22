@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<article>
+  <h3>Transactions for {{ work_order.sap_order_number }} - {{ work_order.description }}</h3>
+  <p>Vendor: {{ work_order.vendor_name }} | Period: {{ work_order.start_date }} to {{ work_order.end_date }} | Location: {{ work_order.location_type }}</p>
+
+  <div class="grid-3">
+    {% for code, allotted in allotments.items() %}
+      <div>
+        <strong>{{ code }}</strong><br>
+        Issued: {{ '%.3f'|format(usage.get(code, 0)) }} / Allotted: {{ '%.3f'|format(allotted) }}
+      </div>
+    {% endfor %}
+  </div>
+
+  <form method="post" action="/transactions/submit">
+    <input type="hidden" name="sap_order_number" value="{{ work_order.sap_order_number }}">
+    <label>Movement Type
+      <select name="movement">
+        <option>Issue</option>
+        <option>Return</option>
+      </select>
+    </label>
+    <label>FIM Item
+      <select name="material_id">
+        {% for m in materials %}
+          <option value="{{ m.id }}">{{ m.group_code }} - {{ m.material_code }} - {{ m.description }} ({{ m.unit }})</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Quantity
+      <input type="number" step="0.001" min="0.001" name="quantity" required>
+    </label>
+    <div class="grid-cols">
+      <label>Control Number (10 digits)
+        <input name="control_number" minlength="10" maxlength="10" required>
+      </label>
+      <label>Control Date
+        <input type="date" name="control_date" value="{{ now().strftime('%Y-%m-%d') }}" required>
+      </label>
+    </div>
+    <button type="submit">Submit</button>
+  </form>
+
+  <h4>Recent Transactions</h4>
+  <table>
+    <thead><tr><th>ID</th><th>Date</th><th>Material</th><th>Movement</th><th>Qty</th><th>Ctrl No</th></tr></thead>
+    <tbody>
+      {% for tx in recent %}
+      <tr>
+        <td>{{ tx.id }}</td>
+        <td>{{ tx.control_date }}</td>
+        <td>{{ tx.material.material_code }} - {{ tx.material.description }}</td>
+        <td>{{ tx.movement_type }} ({{ 'Issue' if tx.is_issue else 'Return' }})</td>
+        <td>{{ '%.3f'|format(tx.quantity) }}</td>
+        <td>{{ tx.control_number }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</article>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<article>
+  <h3>Confirm Work Order</h3>
+  <form method="post" action="/admin/work-orders/new/submit">
+    {% for k,v in form.items() %}
+      <input type="hidden" name="{{k}}" value="{{v}}">
+    {% endfor %}
+
+    <table>
+      <tbody>
+        <tr><th>SAP Order</th><td>{{ form.sap_order_number }} ({{ form.sap_order_date }})</td></tr>
+        <tr><th>Description</th><td>{{ form.description }}</td></tr>
+        <tr><th>WO No/Date</th><td>{{ form.work_order_number }} ({{ form.work_order_date }})</td></tr>
+        <tr><th>Period</th><td>{{ form.start_date }} to {{ form.end_date }}</td></tr>
+        <tr><th>Vendor</th><td>{{ form.vendor_name }} ({{ form.vendor_code }})</td></tr>
+        <tr><th>Location</th><td>{{ form.location_type }}</td></tr>
+        <tr><th>Allotments</th>
+          <td>
+            G1: {{ form.g1_allotted }} | G2: {{ form.g2_allotted }} | G3: {{ form.g3_allotted }} | G4: {{ form.g4_allotted }} | G5: {{ form.g5_allotted }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <footer>
+      <a href="/admin/work-orders/new" role="button" class="secondary">Back</a>
+      <button type="submit">Confirm and Create</button>
+    </footer>
+  </form>
+</article>
+{% endblock %}

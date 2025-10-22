@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+<article>
+  <h3>Add new Work Order</h3>
+  <form method="post" action="/admin/work-orders/new/confirm">
+    <div class="grid-cols">
+      <label>SAP Order Number
+        <input name="sap_order_number" minlength="10" maxlength="10" required>
+      </label>
+      <label>SAP Order Date
+        <input type="date" name="sap_order_date" required>
+      </label>
+    </div>
+    <label>Work Order Description
+      <input name="description" required>
+    </label>
+    <div class="grid-cols">
+      <label>Work Order Number
+        <input name="work_order_number" required>
+      </label>
+      <label>Work Order Date
+        <input type="date" name="work_order_date" required>
+      </label>
+    </div>
+    <div class="grid-cols">
+      <label>Start Date
+        <input type="date" name="start_date" required>
+      </label>
+      <label>End Date
+        <input type="date" name="end_date" required>
+      </label>
+    </div>
+    <div class="grid-cols">
+      <label>Vendor Name
+        <input name="vendor_name" required>
+      </label>
+      <label>Vendor Code
+        <input name="vendor_code" required>
+      </label>
+    </div>
+    <label>Location Type
+      <select name="location_type" required>
+        <option value="Plant">Plant</option>
+        <option value="Township">Township</option>
+      </select>
+    </label>
+
+    <h4>FIM Allotments</h4>
+    <div class="grid-3">
+      <label>G1 Cement (MT)
+        <input type="number" step="0.001" min="0" name="g1_allotted" value="0">
+      </label>
+      <label>G2 Steel (Unit depends)
+        <input type="number" step="0.001" min="0" name="g2_allotted" value="0">
+      </label>
+      <label>G3 Pipes (Meters)
+        <input type="number" step="0.001" min="0" name="g3_allotted" value="0">
+      </label>
+      <label>G4 Roof top Sheets
+        <input type="number" step="0.001" min="0" name="g4_allotted" value="0">
+      </label>
+      <label>G5 Others
+        <input type="number" step="0.001" min="0" name="g5_allotted" value="0">
+      </label>
+    </div>
+
+    <footer>
+      <button type="submit">Add work order</button>
+    </footer>
+  </form>
+</article>
+{% endblock %}

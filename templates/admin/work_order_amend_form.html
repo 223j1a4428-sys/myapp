@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<article>
+  <h3>Amend Work Order {{ work_order.sap_order_number }}</h3>
+  <form method="post" action="/admin/work-orders/amend/submit">
+    <input type="hidden" name="sap_order_number" value="{{ work_order.sap_order_number }}">
+    <div class="grid-cols">
+      <label>Start Date
+        <input type="date" name="start_date" value="{{ work_order.start_date }}" required>
+      </label>
+      <label>End Date
+        <input type="date" name="end_date" value="{{ work_order.end_date }}" required>
+      </label>
+    </div>
+    <h4>Allotments</h4>
+    <div class="grid-3">
+      {% set m = {} %}
+      {% for a in work_order.allotments %}
+        {% set _ = m.update({a.group_code: a.allotted_quantity}) %}
+      {% endfor %}
+      <label>G1 Cement
+        <input type="number" step="0.001" min="0" name="g1_allotted" value="{{ m.get('G1', 0) }}">
+      </label>
+      <label>G2 Steel
+        <input type="number" step="0.001" min="0" name="g2_allotted" value="{{ m.get('G2', 0) }}">
+      </label>
+      <label>G3 Pipes
+        <input type="number" step="0.001" min="0" name="g3_allotted" value="{{ m.get('G3', 0) }}">
+      </label>
+      <label>G4 Roof top Sheets
+        <input type="number" step="0.001" min="0" name="g4_allotted" value="{{ m.get('G4', 0) }}">
+      </label>
+      <label>G5 Others
+        <input type="number" step="0.001" min="0" name="g5_allotted" value="{{ m.get('G5', 0) }}">
+      </label>
+    </div>
+    <footer>
+      <button type="submit">Save changes</button>
+    </footer>
+  </form>
+</article>
+{% endblock %}
