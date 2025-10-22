@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<article>
+  <h3>Work Order {{ work_order.sap_order_number }}</h3>
+  <p>{{ work_order.description }}</p>
+  <ul>
+    <li>WO No/Date: {{ work_order.work_order_number }} ({{ work_order.work_order_date }})</li>
+    <li>Vendor: {{ work_order.vendor_name }} ({{ work_order.vendor_code }})</li>
+    <li>Period: {{ work_order.start_date }} to {{ work_order.end_date }}</li>
+    <li>Location: {{ work_order.location_type }}</li>
+  </ul>
+  <h4>Allotments</h4>
+  <table>
+    <thead><tr><th>Group</th><th>Allotted</th></tr></thead>
+    <tbody>
+      {% for a in work_order.allotments %}
+      <tr><td>{{ a.group_code }}</td><td>{{ '%.3f'|format(a.allotted_quantity) }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <footer>
+    <a href="/admin/work-orders/amend" role="button">Amend work order</a>
+  </footer>
+</article>
+{% endblock %}

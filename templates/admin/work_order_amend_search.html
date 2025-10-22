@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<article>
+  <h3>Amend Work Order</h3>
+  <form method="post" action="/admin/work-orders/amend">
+    <label>SAP Order Number
+      <input name="sap_order_number" minlength="10" maxlength="10" required>
+    </label>
+    <button type="submit">Search</button>
+  </form>
+</article>
+{% endblock %}

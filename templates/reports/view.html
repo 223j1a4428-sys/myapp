@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<article>
+  <h3>Report for {{ work_order.sap_order_number }}</h3>
+  <p>{{ work_order.description }}</p>
+  <ul>
+    <li>WO No/Date: {{ work_order.work_order_number }} ({{ work_order.work_order_date }})</li>
+    <li>Vendor: {{ work_order.vendor_name }} ({{ work_order.vendor_code }})</li>
+    <li>Period: {{ work_order.start_date }} to {{ work_order.end_date }}</li>
+    <li>Location: {{ work_order.location_type }}</li>
+  </ul>
+
+  <table>
+    <thead><tr><th>ID</th><th>Control Date</th><th>Material</th><th>Movement</th><th>Qty</th><th>Control No</th><th>Created At</th></tr></thead>
+    <tbody>
+      {% for tx in transactions %}
+      <tr>
+        <td>{{ tx.id }}</td>
+        <td>{{ tx.control_date }}</td>
+        <td>{{ tx.material.material_code }} - {{ tx.material.description }}</td>
+        <td>{{ tx.movement_type }} ({{ 'Issue' if tx.is_issue else 'Return' }})</td>
+        <td>{{ '%.3f'|format(tx.quantity) }}</td>
+        <td>{{ tx.control_number }}</td>
+        <td>{{ tx.created_at }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <form method="post" action="/reports/download">
+    <input type="hidden" name="sap_order_number" value="{{ work_order.sap_order_number }}">
+    <button type="submit">Download CSV</button>
+  </form>
+</article>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+<article>
+  <h3>FIM Material Master</h3>
+
+  <details open>
+    <summary>Groups</summary>
+    <form method="post" action="/admin/materials/group" class="grid-cols">
+      <label>Code <input name="code" placeholder="G1" required></label>
+      <label>Name <input name="name" placeholder="Cement" required></label>
+      <button type="submit">Add Group</button>
+    </form>
+    <ul>
+      {% for g in groups %}
+      <li>{{ g.code }} - {{ g.name }}</li>
+      {% endfor %}
+    </ul>
+  </details>
+
+  <details open>
+    <summary>Categories</summary>
+    <form method="post" action="/admin/materials/category" class="grid-cols">
+      <label>Group
+        <select name="group_code">
+          {% for g in groups %}
+          <option value="{{ g.code }}">{{ g.code }} - {{ g.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Name <input name="name" placeholder="Tor Steel" required></label>
+      <button type="submit">Add Category</button>
+    </form>
+    <ul>
+      {% for c in categories %}
+      <li>{{ c.group_code }} - {{ c.name }}</li>
+      {% endfor %}
+    </ul>
+  </details>
+
+  <details open>
+    <summary>Materials</summary>
+    <form method="post" action="/admin/materials/material" class="grid-3">
+      <label>Code <input name="material_code" required></label>
+      <label>Description <input name="description" required></label>
+      <label>Unit <input name="unit" placeholder="MT, Meters, Nos" required></label>
+      <label>Group
+        <select name="group_code">
+          {% for g in groups %}
+          <option value="{{ g.code }}">{{ g.code }} - {{ g.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Category (optional)
+        <select name="category_id">
+          <option value="">-- None --</option>
+          {% for c in categories %}
+          <option value="{{ c.id }}">{{ c.group_code }} - {{ c.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button type="submit">Add Material</button>
+    </form>
+
+    <table>
+      <thead>
+        <tr><th>Code</th><th>Description</th><th>Unit</th><th>Group</th><th>Category</th></tr>
+      </thead>
+      <tbody>
+        {% for m in materials %}
+        <tr>
+          <td>{{ m.material_code }}</td>
+          <td>{{ m.description }}</td>
+          <td>{{ m.unit }}</td>
+          <td>{{ m.group_code }}</td>
+          <td>{{ m.category.name if m.category else '' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </details>
+</article>
+{% endblock %}

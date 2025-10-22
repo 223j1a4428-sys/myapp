@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<article>
+  <h3>FIM Transactions</h3>
+  <form method="post" action="/transactions/select">
+    <label>Search SAP Order Number
+      <input name="sap_order_number" minlength="10" maxlength="10" required>
+    </label>
+    <button type="submit">Select</button>
+  </form>
+</article>
+{% endblock %}

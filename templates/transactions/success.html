@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<article>
+  <dialog open>
+    <article>
+      <h3>Success</h3>
+      <p>Transaction successfully recorded against entry {{ tx_id }}.</p>
+      <footer>
+        <a href="/transactions" role="button">OK</a>
+      </footer>
+    </article>
+  </dialog>
+</article>
+{% endblock %}
